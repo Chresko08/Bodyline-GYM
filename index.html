@@ -1,285 +1,633 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bodyline Gym | Modern Fitness Experience</title>
-    <meta name="description" content="Bodyline Gym in Prayagraj. Expert training by Mo. Javed, modern equipment, and tailored workout schedules.">
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <!-- Styles -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bodyline Gym — Prayagraj</title>
+    <meta name="description" content="Bodyline Gym in Civil Lines, Prayagraj. Expert coaching by Mo. Javed, modern strength equipment, tailored workout schedules, and interactive fitness tools.">
+    <meta name="theme-color" content="#0a0a0c">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
     <link rel="stylesheet" href="style.css">
-    <!-- Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- AOS Animation Library -->
-    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
 </head>
 <body>
 
-    <!-- Loading Overlay -->
-    <div class="loader">
-        <div class="loader-spinner"></div>
-    </div>
-
-    <!-- Navigation -->
-    <nav class="navbar">
+    <!-- Translucent Sticky Navigation -->
+    <nav class="navbar" id="navbar" aria-label="Primary">
         <div class="container nav-container">
-            <a href="#" class="logo">BODYLINE<span>.</span></a>
-            <div class="menu-toggle" id="mobile-menu">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </div>
-            <ul class="nav-menu">
-                <li><a href="#home" class="nav-link">Home</a></li>
-                <li><a href="#gallery" class="nav-link">Gallery</a></li>
+            <a href="#home" class="logo" aria-label="Bodyline Gym Home">
+                <span class="logo-mark" aria-hidden="true"></span>
+                <span class="logo-text">Bodyline</span>
+            </a>
+
+            <ul class="nav-menu" id="nav-menu">
+                <li><a href="#gallery" class="nav-link">Facility</a></li>
                 <li><a href="#schedules" class="nav-link">Schedules</a></li>
-                <li><a href="#trainer" class="nav-link">Trainer</a></li>
-                <li><a href="#contact" class="nav-link">Contact</a></li>
+                <li><a href="#calculator" class="nav-link">Calculator</a></li>
+                <li><a href="#trainer" class="nav-link">Coach</a></li>
+                <li><a href="#reviews" class="nav-link">Reviews</a></li>
+                <li><a href="#contact" class="nav-link">Visit</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button type="button" class="icon-btn theme-toggle" id="theme-toggle" aria-label="Switch to light mode" title="Toggle appearance">
+                    <i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+                    <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="icon-btn menu-toggle" id="mobile-menu" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-menu">
+                    <span class="bar"></span>
+                    <span class="bar"></span>
+                </button>
+            </div>
         </div>
+        <div class="nav-scroll-fade" aria-hidden="true"></div>
     </nav>
 
-    <!-- Hero Section -->
-    <header id="home" class="hero">
-        <div class="hero-bg"></div>
-        <div class="container hero-content" data-aos="fade-up" data-aos-duration="1000">
-            <div class="hero-badge">Welcome to the New Era</div>
-            <h1 class="hero-title">ELEVATE YOUR <br><span class="text-gradient">FITNESS</span> GAME</h1>
-            <p class="hero-subtitle">Premium equipment. Expert coaching. Unbeatable community.</p>
-            <div class="hero-cta">
-                <a href="#schedules" class="btn btn-primary btn-glow">Explore Plans</a>
-                <a href="#gallery" class="btn btn-outline"><i class="fa-solid fa-play"></i> View Gallery</a>
+    <main>
+        <!-- Hero Section -->
+        <header id="home" class="hero">
+            <div class="hero-backdrop" aria-hidden="true">
+                <img src="images/gallery-1.jpg" alt="" class="hero-bg-img">
+                <div class="hero-scrim"></div>
+                <div class="hero-ambient-glow"></div>
             </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse"></div>
-            <p>Scroll Down</p>
-        </div>
-    </header>
 
-    <!-- Quick Info Marquee -->
-    <div class="marquee-container">
-        <div class="marquee-content">
-            <span>⚡ JOIN THE COMMUNITY</span>
-            <span class="dot">•</span>
-            <span>MODERN EQUIPMENT</span>
-            <span class="dot">•</span>
-            <span>EXPERT TRAINER MO. JAVED</span>
-            <span class="dot">•</span>
-            <span>⚡ JOIN THE COMMUNITY</span>
-            <span class="dot">•</span>
-            <span>MODERN EQUIPMENT</span>
-            <span class="dot">•</span>
-            <span>EXPERT TRAINER MO. JAVED</span>
-        </div>
-    </div>
+            <div class="container hero-content">
+                <a href="#contact" class="status-pill" id="live-status-pill" aria-live="polite">
+                    <span class="status-dot" id="status-dot" aria-hidden="true"></span>
+                    <span class="status-text" id="status-text">Checking gym hours…</span>
+                    <i class="fa-solid fa-chevron-right status-arrow" aria-hidden="true"></i>
+                </a>
 
-    <!-- Interactive Gallery Section (Placeholder for Maps Photos) -->
-    <section id="gallery" class="gallery section-padding bg-dark">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <h2 class="section-title">OUR <span class="text-gradient">FACILITY</span></h2>
-                <p class="section-desc">Take a look at our modern, fully-equipped gym floor.</p>
-            </div>
-            <div class="gallery-grid">
-                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="100">
-                    <img src="images/gallery-1.jpg" alt="Bodyline Gym">
-                    <div class="gallery-overlay"></div>
-                </div>
-                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="200">
-                    <img src="images/gallery-2.png" alt="Bodyline Gym">
-                    <div class="gallery-overlay"></div>
-                </div>
-                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="300">
-                    <img src="images/gallery-3.png" alt="Bodyline Gym">
-                    <div class="gallery-overlay"></div>
-                </div>
-                <div class="gallery-item" data-aos="zoom-in" data-aos-delay="400">
-                    <img src="images/gallery-4.jpg" alt="Bodyline Gym">
-                    <div class="gallery-overlay"></div>
-                </div>
-            </div>
-        </div>
-    </section>
+                <h1 class="hero-title">
+                    Built for real strength.<br>
+                    <span class="text-accent">Guided every rep.</span>
+                </h1>
 
-    <!-- Schedules Section with Tabs -->
-    <section id="schedules" class="schedules section-padding bg-darker">
-        <div class="container">
-            <div class="section-header" data-aos="fade-up">
-                <h2 class="section-title">WORKOUT <span class="text-gradient">SCHEDULES</span></h2>
-                <p class="section-desc">Tailored programs for every experience level.</p>
+                <p class="hero-subtitle">
+                    A focused strength and conditioning floor in Civil Lines, Prayagraj — with modern equipment and personal coaching by Mo.&nbsp;Javed.
+                </p>
+
+                <div class="hero-cta">
+                    <a href="#schedules" class="btn btn-primary">
+                        <span>Explore Schedules</span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                    <button type="button" class="btn btn-glass" id="hero-actions-btn">
+                        <i class="fa-solid fa-compass" aria-hidden="true"></i>
+                        <span>Connect &amp; Directions</span>
+                    </button>
+                </div>
+
+                <div class="hero-meta-strip">
+                    <div class="meta-item">
+                        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+                        <span>Mon–Sat · 5:00–10:00 AM &amp; 5:00–9:00 PM</span>
+                    </div>
+                    <span class="meta-sep" aria-hidden="true"></span>
+                    <div class="meta-item">
+                        <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+                        <span>Stanley Road, Civil Lines, Prayagraj</span>
+                    </div>
+                </div>
             </div>
-            
-            <div class="schedule-tabs" data-aos="fade-up">
-                <!-- Schedule 1 -->
-                <div class="schedule-block">
-                    <h3 class="schedule-title"><i class="fa-solid fa-bolt text-primary"></i> SCHEDULE 01 (Biceps/Triceps, Shoulders/Legs, Chest/Back)</h3>
-                    <div class="tab-container">
-                        <div class="tab-headers">
-                            <button class="tab-btn active" onclick="openTab(event, 's1-beg')">Beginner</button>
-                            <button class="tab-btn" onclick="openTab(event, 's1-int')">Intermediate</button>
-                            <button class="tab-btn" onclick="openTab(event, 's1-adv')">Advanced</button>
+        </header>
+
+        <!-- Facility Gallery Section -->
+        <section id="gallery" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="section-eyebrow">Our Space</p>
+                    <h2 class="section-title">The Gym Floor</h2>
+                    <p class="section-desc">Tap any photo to open the interactive viewer — swipe, zoom, or drag down to dismiss.</p>
+                </div>
+
+                <div class="gallery-grid" id="gallery-grid">
+                    <button type="button" class="gallery-card reveal" data-gallery-index="0" aria-label="View facility photo 1">
+                        <img src="images/gallery-1.jpg" alt="Bodyline Gym facility photo 1" loading="lazy">
+                        <span class="gallery-expand-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                    </button>
+                    <button type="button" class="gallery-card reveal" data-gallery-index="1" aria-label="View facility photo 2">
+                        <img src="images/gallery-2.png" alt="Bodyline Gym facility photo 2" loading="lazy">
+                        <span class="gallery-expand-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                    </button>
+                    <button type="button" class="gallery-card reveal" data-gallery-index="2" aria-label="View facility photo 3">
+                        <img src="images/gallery-3.png" alt="Bodyline Gym facility photo 3" loading="lazy">
+                        <span class="gallery-expand-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                    </button>
+                    <button type="button" class="gallery-card reveal" data-gallery-index="3" aria-label="View facility photo 4">
+                        <img src="images/gallery-4.jpg" alt="Bodyline Gym facility photo 4" loading="lazy">
+                        <span class="gallery-expand-badge" aria-hidden="true"><i class="fa-solid fa-up-right-and-down-left-from-center"></i></span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workout Schedules Section -->
+        <section id="schedules" class="section section-tinted">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="section-eyebrow">Training Splits</p>
+                    <h2 class="section-title">Workout Schedules</h2>
+                    <p class="section-desc">Three structured splits with Beginner, Intermediate, and Advanced progressions.</p>
+                </div>
+
+                <div class="schedules-stack">
+                    <!-- Schedule 1 -->
+                    <article class="glass-card schedule-card reveal" data-schedule="s1">
+                        <div class="schedule-card-head">
+                            <div>
+                                <span class="schedule-index">Schedule 01</span>
+                                <h3 class="schedule-title">Biceps / Triceps · Shoulders / Legs · Chest / Back</h3>
+                            </div>
+                            <div class="segmented-control" role="tablist" aria-label="Schedule 01 experience level">
+                                <span class="segmented-thumb" aria-hidden="true"></span>
+                                <button type="button" class="segment-btn active" role="tab" aria-selected="true" data-target="s1-beg">Beginner</button>
+                                <button type="button" class="segment-btn" role="tab" aria-selected="false" data-target="s1-int">Intermediate</button>
+                                <button type="button" class="segment-btn" role="tab" aria-selected="false" data-target="s1-adv">Advanced</button>
+                            </div>
                         </div>
-                        <div id="s1-beg" class="tab-content active">
-                            <ul>
-                                <li>Light dumbbells and machine curls (3 sets x 12 reps)</li>
-                                <li>Machine shoulder press and bodyweight squats</li>
-                                <li>Machine chest press and lat pulldowns</li>
-                            </ul>
+
+                        <div class="schedule-panels">
+                            <div id="s1-beg" class="schedule-panel active" role="tabpanel">
+                                <ul class="exercise-list">
+                                    <li><span class="split-day">Day 1 · Biceps &amp; Triceps</span><span>Light dumbbells and machine curls (3 sets × 12 repetitions)</span></li>
+                                    <li><span class="split-day">Day 2 · Shoulders &amp; Legs</span><span>Machine shoulder press and bodyweight squats</span></li>
+                                    <li><span class="split-day">Day 3 · Chest &amp; Back</span><span>Machine chest press and lat pulldowns</span></li>
+                                </ul>
+                            </div>
+                            <div id="s1-int" class="schedule-panel" role="tabpanel" hidden>
+                                <ul class="exercise-list">
+                                    <li><span class="split-day">Day 1 · Biceps &amp; Triceps</span><span>Barbell curls and skull crushers (4 sets × 10 repetitions)</span></li>
+                                    <li><span class="split-day">Day 2 · Shoulders &amp; Legs</span><span>Dumbbell overhead press, leg press, and lunges</span></li>
+                                    <li><span class="split-day">Day 3 · Chest &amp; Back</span><span>Bench press, incline dumbbell press, and seated cable rows</span></li>
+                                </ul>
+                            </div>
+                            <div id="s1-adv" class="schedule-panel" role="tabpanel" hidden>
+                                <ul class="exercise-list">
+                                    <li><span class="split-day">Day 1 · Biceps &amp; Triceps</span><span>Heavy barbell curls, weighted dips, and tricep extensions (5 sets)</span></li>
+                                    <li><span class="split-day">Day 2 · Shoulders &amp; Legs</span><span>Military press, heavy squats, lateral raises, and leg extensions</span></li>
+                                    <li><span class="split-day">Day 3 · Chest &amp; Back</span><span>Heavy bench press, weighted pull-ups, and deadlifts</span></li>
+                                </ul>
+                            </div>
                         </div>
-                        <div id="s1-int" class="tab-content">
-                            <ul>
-                                <li>Barbell curls and skull crushers (4 sets x 10 reps)</li>
-                                <li>Dumbbell overhead press, leg press, lunges</li>
-                                <li>Bench press, incline dumbbell, seated cable rows</li>
-                            </ul>
+                    </article>
+
+                    <!-- Schedule 2 -->
+                    <article class="glass-card schedule-card reveal" data-schedule="s2">
+                        <div class="schedule-card-head">
+                            <div>
+                                <span class="schedule-index">Schedule 02</span>
+                                <h3 class="schedule-title">Back / Biceps · Chest / Triceps · Shoulders / Legs</h3>
+                            </div>
+                            <div class="segmented-control" role="tablist" aria-label="Schedule 02 experience level">
+                                <span class="segmented-thumb" aria-hidden="true"></span>
+                                <button type="button" class="segment-btn active" role="tab" aria-selected="true" data-target="s2-beg">Beginner</button>
+                                <button type="button" class="segment-btn" role="tab" aria-selected="false" data-target="s2-int">Intermediate</button>
+                                <button type="button" class="segment-btn" role="tab" aria-selected="false" data-target="s2-adv">Advanced</button>
+                            </div>
                         </div>
-                        <div id="s1-adv" class="tab-content">
-                            <ul>
-                                <li>Heavy barbell curls, weighted dips, tricep extensions (5 sets)</li>
-                                <li>Military press, heavy squats, lateral raises, leg extensions</li>
-                                <li>Heavy bench, weighted pullups, deadlifts</li>
-                            </ul>
+
+                        <div class="schedule-panels">
+                            <div id="s2-beg" class="schedule-panel active" role="tabpanel">
+                                <ul class="exercise-list">
+                                    <li><span class="split-day">Day 1 · Back &amp; Biceps</span><span>Lat pulldown, seated cable row, and dumbbell curls</span></li>
+                                    <li><span class="split-day">Day 2 · Chest &amp; Triceps</span><span>Machine chest press and tricep pushdowns</span></li>
+                                    <li><span class="split-day">Day 3 · Shoulders &amp; Legs</span><span>Dumbbell shoulder press and leg extensions</span></li>
+                                </ul>
+                            </div>
+                            <div id="s2-int" class="schedule-panel" role="tabpanel" hidden>
+                                <ul class="exercise-list">
+                                    <li><span class="split-day">Day 1 · Back &amp; Biceps</span><span>Pull-ups, barbell rows, and hammer curls</span></li>
+                                    <li><span class="split-day">Day 2 · Chest &amp; Triceps</span><span>Bench press, incline press, and skull crushers</span></li>
+                                    <li><span class="split-day">Day 3 · Shoulders &amp; Legs</span><span>Overhead press, barbell squats, and calf raises</span></li>
+                                </ul>
+                            </div>
+                            <div id="s2-adv" class="schedule-panel" role="tabpanel" hidden>
+                                <ul class="exercise-list">
+                                    <li><span class="split-day">Day 1 · Back &amp; Biceps</span><span>Weighted pull-ups, T-bar rows, and heavy preacher curls</span></li>
+                                    <li><span class="split-day">Day 2 · Chest &amp; Triceps</span><span>Heavy bench press, weighted dips, and overhead tricep extensions</span></li>
+                                    <li><span class="split-day">Day 3 · Shoulders &amp; Legs</span><span>Heavy squats, military press, and hack squats</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Schedule 3 -->
+                    <article class="glass-card schedule-card reveal" data-schedule="s3">
+                        <div class="schedule-card-head">
+                            <div>
+                                <span class="schedule-index">Schedule 03</span>
+                                <h3 class="schedule-title">Shoulders / Biceps · Chest / Triceps · Back / Legs</h3>
+                            </div>
+                            <div class="segmented-control" role="tablist" aria-label="Schedule 03 experience level">
+                                <span class="segmented-thumb" aria-hidden="true"></span>
+                                <button type="button" class="segment-btn active" role="tab" aria-selected="true" data-target="s3-beg">Beginner</button>
+                                <button type="button" class="segment-btn" role="tab" aria-selected="false" data-target="s3-int">Intermediate</button>
+                                <button type="button" class="segment-btn" role="tab" aria-selected="false" data-target="s3-adv">Advanced</button>
+                            </div>
+                        </div>
+
+                        <div class="schedule-panels">
+                            <div id="s3-beg" class="schedule-panel active" role="tabpanel">
+                                <ul class="exercise-list">
+                                    <li><span class="split-day">Day 1 · Shoulders &amp; Biceps</span><span>Machine shoulder press and cable curls</span></li>
+                                    <li><span class="split-day">Day 2 · Chest &amp; Triceps</span><span>Modified push-ups and tricep pushdowns</span></li>
+                                    <li><span class="split-day">Day 3 · Back &amp; Legs</span><span>Assisted pull-ups and goblet squats</span></li>
+                                </ul>
+                            </div>
+                            <div id="s3-int" class="schedule-panel" role="tabpanel" hidden>
+                                <ul class="exercise-list">
+                                    <li><span class="split-day">Day 1 · Shoulders &amp; Biceps</span><span>Dumbbell press, lateral raises, and barbell curls</span></li>
+                                    <li><span class="split-day">Day 2 · Chest &amp; Triceps</span><span>Flat bench press, incline dumbbell press, and close-grip bench press</span></li>
+                                    <li><span class="split-day">Day 3 · Back &amp; Legs</span><span>Barbell rows, leg press, and Romanian deadlifts</span></li>
+                                </ul>
+                            </div>
+                            <div id="s3-adv" class="schedule-panel" role="tabpanel" hidden>
+                                <ul class="exercise-list">
+                                    <li><span class="split-day">Day 1 · Shoulders &amp; Biceps</span><span>Heavy military press, Arnold press, and strict barbell curls</span></li>
+                                    <li><span class="split-day">Day 2 · Chest &amp; Triceps</span><span>Heavy bench press, weighted dips, and French press</span></li>
+                                    <li><span class="split-day">Day 3 · Back &amp; Legs</span><span>Deadlifts, heavy barbell rows, and heavy squats</span></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive BMI & Daily Calorie Calculator -->
+        <section id="calculator" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="section-eyebrow">Fitness Tools</p>
+                    <h2 class="section-title">BMI &amp; Daily Calorie Estimator</h2>
+                    <p class="section-desc">Adjust your stats for instant Body Mass Index, daily calorie targets, and protein guidance.</p>
+                </div>
+
+                <div class="glass-card calc-grid reveal">
+                    <div class="calc-controls">
+                        <div class="control-row">
+                            <span class="control-label">Biological Sex</span>
+                            <div class="segmented-control compact" id="calc-sex-control" role="radiogroup" aria-label="Biological sex">
+                                <span class="segmented-thumb" aria-hidden="true"></span>
+                                <button type="button" class="segment-btn active" role="radio" aria-checked="true" data-value="male">Male</button>
+                                <button type="button" class="segment-btn" role="radio" aria-checked="false" data-value="female">Female</button>
+                            </div>
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="calc-age">Age</label>
+                                <output id="calc-age-out" for="calc-age">24 yrs</output>
+                            </div>
+                            <input type="range" id="calc-age" min="14" max="75" value="24" class="apple-slider">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="calc-height">Height</label>
+                                <output id="calc-height-out" for="calc-height">175 cm</output>
+                            </div>
+                            <input type="range" id="calc-height" min="130" max="220" value="175" class="apple-slider">
+                        </div>
+
+                        <div class="slider-group">
+                            <div class="slider-header">
+                                <label for="calc-weight">Weight</label>
+                                <output id="calc-weight-out" for="calc-weight">72 kg</output>
+                            </div>
+                            <input type="range" id="calc-weight" min="35" max="160" value="72" class="apple-slider">
+                        </div>
+
+                        <div class="control-row">
+                            <span class="control-label">Training Activity</span>
+                            <div class="segmented-control compact" id="calc-activity-control" role="radiogroup" aria-label="Training activity level">
+                                <span class="segmented-thumb" aria-hidden="true"></span>
+                                <button type="button" class="segment-btn" role="radio" aria-checked="false" data-value="1.375">Light</button>
+                                <button type="button" class="segment-btn active" role="radio" aria-checked="true" data-value="1.55">Moderate</button>
+                                <button type="button" class="segment-btn" role="radio" aria-checked="false" data-value="1.725">Intense</button>
+                            </div>
+                        </div>
+
+                        <div class="control-row">
+                            <span class="control-label">Goal</span>
+                            <div class="segmented-control compact" id="calc-goal-control" role="radiogroup" aria-label="Fitness goal">
+                                <span class="segmented-thumb" aria-hidden="true"></span>
+                                <button type="button" class="segment-btn" role="radio" aria-checked="false" data-value="cut">Fat Loss</button>
+                                <button type="button" class="segment-btn active" role="radio" aria-checked="true" data-value="maintain">Maintain</button>
+                                <button type="button" class="segment-btn" role="radio" aria-checked="false" data-value="bulk">Lean Bulk</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="calc-results" aria-live="polite">
+                        <div class="bmi-readout">
+                            <div>
+                                <span class="result-eyebrow">Body Mass Index</span>
+                                <div class="bmi-number" id="bmi-value">23.5</div>
+                            </div>
+                            <span class="bmi-badge" id="bmi-category">Healthy Weight</span>
+                        </div>
+
+                        <div class="bmi-scale">
+                            <div class="bmi-track">
+                                <span class="bmi-marker" id="bmi-marker" aria-hidden="true"></span>
+                            </div>
+                            <div class="bmi-labels">
+                                <span>15</span>
+                                <span>18.5</span>
+                                <span>25</span>
+                                <span>30</span>
+                                <span>40</span>
+                            </div>
+                        </div>
+
+                        <div class="macro-grid">
+                            <div class="macro-tile">
+                                <span class="macro-label" id="goal-cal-label">Daily Target</span>
+                                <strong class="macro-value" id="goal-calories">2,650</strong>
+                                <span class="macro-unit">kcal / day</span>
+                            </div>
+                            <div class="macro-tile">
+                                <span class="macro-label">Maintenance</span>
+                                <strong class="macro-value" id="tdee-calories">2,650</strong>
+                                <span class="macro-unit">kcal / day</span>
+                            </div>
+                            <div class="macro-tile">
+                                <span class="macro-label">Daily Protein</span>
+                                <strong class="macro-value" id="protein-target">130</strong>
+                                <span class="macro-unit">grams / day</span>
+                            </div>
+                        </div>
+
+                        <p class="calc-disclaimer">
+                            Estimates use the Mifflin-St Jeor equation. Ask Mo. Javed for a personalized diet and training plan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Head Coach Section -->
+        <section id="trainer" class="section section-tinted">
+            <div class="container">
+                <div class="glass-card trainer-card reveal">
+                    <div class="trainer-portrait-wrap">
+                        <div class="trainer-portrait-frame">
+                            <img src="images/trainer.png" alt="Mo. Javed, Head Coach at Bodyline Gym" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="trainer-info">
+                        <span class="section-eyebrow">Head Coach</span>
+                        <h2 class="trainer-name">Mo. Javed</h2>
+                        <p class="trainer-bio">
+                            With years of hands-on coaching experience in Prayagraj, Mo. Javed helps beginners build confidence and seasoned lifters push past plateaus through disciplined programming and attentive form correction.
+                        </p>
+                        <ul class="trainer-pillars">
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Personalized Diet Plans</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Form &amp; Technique Correction</li>
+                            <li><i class="fa-solid fa-check" aria-hidden="true"></i> Consistent Mentorship &amp; Progression</li>
+                        </ul>
+                        <div class="trainer-actions">
+                            <a href="tel:09838070671" class="btn btn-primary">
+                                <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                                <span>Call 09838070671</span>
+                            </a>
+                            <a href="https://wa.me/919838070671?text=Hi%20Mo.%20Javed%2C%20I%27d%20like%20to%20know%20more%20about%20joining%20Bodyline%20Gym." target="_blank" rel="noopener noreferrer" class="btn btn-glass">
+                                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                                <span>WhatsApp</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Member Reviews & Google Maps Highlights -->
+        <section id="reviews" class="section">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="section-eyebrow">Community</p>
+                    <h2 class="section-title">Why Members Stay</h2>
+                    <p class="section-desc">Explore verified member feedback, photos, and directions directly on our Google Maps listing.</p>
+                </div>
+
+                <div class="bento-highlights">
+                    <div class="glass-card highlight-card reveal">
+                        <div class="highlight-icon"><i class="fa-solid fa-user-check" aria-hidden="true"></i></div>
+                        <h3>Attentive Coaching</h3>
+                        <p>Direct guidance on posture, breathing, and progressive overload so every session counts safely.</p>
+                    </div>
+                    <div class="glass-card highlight-card reveal">
+                        <div class="highlight-icon"><i class="fa-solid fa-dumbbell" aria-hidden="true"></i></div>
+                        <h3>Focused Equipment Floor</h3>
+                        <p>Free weights, benches, cables, and strength machines maintained for uninterrupted workouts.</p>
+                    </div>
+                    <div class="glass-card highlight-card reveal">
+                        <div class="highlight-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></div>
+                        <h3>Welcoming Culture</h3>
+                        <p>Supportive morning and evening training batches for students, professionals, and athletes alike.</p>
+                    </div>
+                    <div class="glass-card highlight-card maps-cta-card reveal">
+                        <div class="maps-cta-top">
+                            <div class="highlight-icon accent"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i></div>
+                            <span class="maps-pill">Google Maps</span>
+                        </div>
+                        <h3>Read Member Reviews</h3>
+                        <p>See live ratings, member stories, and turn-by-turn directions to Bodyline Gym in Civil Lines.</p>
+                        <div class="maps-cta-actions">
+                            <a href="https://maps.app.goo.gl/Tu9M4Az1aCvA33Bc8" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                                <span>Open on Google Maps</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Visit, Hours, Membership & Map Section -->
+        <section id="contact" class="section section-tinted">
+            <div class="container">
+                <div class="section-header reveal">
+                    <p class="section-eyebrow">Visit Us</p>
+                    <h2 class="section-title">Location &amp; Membership</h2>
+                    <p class="section-desc">Drop in during morning or evening sessions to tour the floor and meet Mo. Javed.</p>
+                </div>
+
+                <div class="contact-bento">
+                    <div class="glass-card contact-tile reveal">
+                        <div class="tile-icon"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></div>
+                        <h3>Address &amp; Hours</h3>
+                        <p>76/4A, Stanley Road, Kamla Nagar, Civil Lines, Prayagraj, Uttar Pradesh 211002</p>
+                        <div class="hours-list">
+                            <div><span>Mon – Sat (Morning)</span><strong>5:00 AM – 10:00 AM</strong></div>
+                            <div><span>Mon – Sat (Evening)</span><strong>5:00 PM – 9:00 PM</strong></div>
+                            <div><span>Sunday</span><strong>Closed</strong></div>
+                        </div>
+                        <a href="https://maps.app.goo.gl/Tu9M4Az1aCvA33Bc8" target="_blank" rel="noopener noreferrer" class="text-link">
+                            <span>Get Directions</span>
+                            <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <div class="glass-card contact-tile membership-tile reveal">
+                        <div class="tile-icon accent"><i class="fa-solid fa-id-card" aria-hidden="true"></i></div>
+                        <h3>Monthly Membership</h3>
+                        <div class="price-display">
+                            <span class="price-amount">₹1000</span>
+                            <span class="price-period">/ month</span>
+                        </div>
+                        <p>Straightforward monthly access to the full strength floor and coaching guidance. No hidden charges.</p>
+                        <a href="https://wa.me/919838070671?text=Hi%20Mo.%20Javed%2C%20I%27d%20like%20to%20join%20Bodyline%20Gym." target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                            <span>Inquire on WhatsApp</span>
+                        </a>
+                    </div>
+
+                    <div class="glass-card contact-tile reveal">
+                        <div class="tile-icon"><i class="fa-solid fa-phone" aria-hidden="true"></i></div>
+                        <h3>Contact Mo. Javed</h3>
+                        <p>Call or message directly for batch timings, beginner onboarding, or personal training queries.</p>
+                        <a href="tel:09838070671" class="phone-display">09838070671</a>
+                        <div class="contact-mini-actions">
+                            <a href="tel:09838070671" class="btn btn-glass btn-sm"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call</a>
+                            <a href="https://wa.me/919838070671" target="_blank" rel="noopener noreferrer" class="btn btn-glass btn-sm"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> WhatsApp</a>
                         </div>
                     </div>
                 </div>
 
-                <!-- Schedule 2 -->
-                <div class="schedule-block">
-                    <h3 class="schedule-title"><i class="fa-solid fa-fire text-primary"></i> SCHEDULE 02 (Back/Biceps, Chest/Triceps, Shoulders/Legs)</h3>
-                    <div class="tab-container">
-                        <div class="tab-headers">
-                            <button class="tab-btn active" onclick="openTab(event, 's2-beg')">Beginner</button>
-                            <button class="tab-btn" onclick="openTab(event, 's2-int')">Intermediate</button>
-                            <button class="tab-btn" onclick="openTab(event, 's2-adv')">Advanced</button>
-                        </div>
-                        <div id="s2-beg" class="tab-content active">
-                            <ul>
-                                <li>Lat pulldown, seated row, dumbbell curl</li>
-                                <li>Machine chest press, tricep pushdown</li>
-                                <li>Dumbbell shoulder press, leg extensions</li>
-                            </ul>
-                        </div>
-                        <div id="s2-int" class="tab-content">
-                            <ul>
-                                <li>Pullups, barbell row, hammer curls</li>
-                                <li>Bench press, incline press, skullcrushers</li>
-                                <li>Overhead press, squats, calf raises</li>
-                            </ul>
-                        </div>
-                        <div id="s2-adv" class="tab-content">
-                            <ul>
-                                <li>Weighted pullups, T-bar rows, heavy preacher curls</li>
-                                <li>Heavy bench, weighted dips, overhead tricep extensions</li>
-                                <li>Heavy squats, military press, hack squats</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Schedule 3 -->
-                <div class="schedule-block">
-                    <h3 class="schedule-title"><i class="fa-solid fa-dumbbell text-primary"></i> SCHEDULE 03 (Shoulders/Biceps, Chest/Triceps, Back/Legs)</h3>
-                    <div class="tab-container">
-                        <div class="tab-headers">
-                            <button class="tab-btn active" onclick="openTab(event, 's3-beg')">Beginner</button>
-                            <button class="tab-btn" onclick="openTab(event, 's3-int')">Intermediate</button>
-                            <button class="tab-btn" onclick="openTab(event, 's3-adv')">Advanced</button>
-                        </div>
-                        <div id="s3-beg" class="tab-content active">
-                            <ul>
-                                <li>Machine shoulder press, cable curls</li>
-                                <li>Pushups (modified), tricep pushdowns</li>
-                                <li>Assisted pullups, goblet squats</li>
-                            </ul>
-                        </div>
-                        <div id="s3-int" class="tab-content">
-                            <ul>
-                                <li>Dumbbell press, lateral raises, barbell curls</li>
-                                <li>Flat bench, incline dumbbell, close-grip bench</li>
-                                <li>Barbell rows, leg press, Romanian deadlifts</li>
-                            </ul>
-                        </div>
-                        <div id="s3-adv" class="tab-content">
-                            <ul>
-                                <li>Heavy military press, Arnold press, strict barbell curls</li>
-                                <li>Heavy bench press, weighted dips, French press</li>
-                                <li>Deadlifts, heavy barbell rows, heavy squats</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- Trainer Section (Modern Card) -->
-    <section id="trainer" class="trainer section-padding bg-dark">
-        <div class="container">
-            <div class="trainer-card" data-aos="fade-up">
-                <div class="trainer-image">
-                    <img src="https://images.unsplash.com/photo-1594381898411-846e7d193883?q=80&w=800&auto=format&fit=crop" alt="Mo. Javed">
-                </div>
-                <div class="trainer-info">
-                    <div class="trainer-badge">Head Coach</div>
-                    <h2>MO. JAVED</h2>
-                    <p class="trainer-bio">With years of expertise, Mo. Javed has transformed countless lives through discipline and tailored fitness regimes. Join Bodyline and let him guide you to your peak physical condition.</p>
-                    <ul class="trainer-features">
-                        <li><i class="fa-solid fa-check-circle text-primary"></i> Personalized Diet Plans</li>
-                        <li><i class="fa-solid fa-check-circle text-primary"></i> Form & Technique Correction</li>
-                        <li><i class="fa-solid fa-check-circle text-primary"></i> Motivation & Mentorship</li>
-                    </ul>
-                    <a href="tel:09838070671" class="btn btn-primary"><i class="fa-solid fa-phone"></i> Call 09838070671</a>
+                <div class="map-frame glass-card reveal">
+                    <iframe
+                        title="Bodyline Gym location on Google Maps"
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3601.8504738778433!2d81.8470659793457!3d25.4766679!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399aca8c1da5d071%3A0x87da952a2e4d5b9!2sBodyline!5e0!3m2!1sen!2sin!4v1790165231558!5m2!1sen!2sin"
+                        width="100%"
+                        height="440"
+                        style="border:0;"
+                        allowfullscreen=""
+                        loading="lazy"
+                        referrerpolicy="strict-origin-when-cross-origin">
+                    </iframe>
                 </div>
             </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact section-padding bg-darker">
-        <div class="container">
-            <div class="contact-grid">
-                <div class="contact-card" data-aos="fade-right">
-                    <div class="contact-icon"><i class="fa-solid fa-location-dot"></i></div>
-                    <h3>Location</h3>
-                    <p>76/4A, Stanley Rd, Kamla Nagar, Civil Lines, Prayagraj, UP 211002</p>
-                </div>
-                <div class="contact-card highlight" data-aos="fade-up">
-                    <div class="contact-icon"><i class="fa-solid fa-wallet"></i></div>
-                    <h3>Membership</h3>
-                    <p class="fees-text">₹1000 / Month</p>
-                    <p>No hidden fees. Pure gains.</p>
-                </div>
-                <div class="contact-card" data-aos="fade-left">
-                    <div class="contact-icon"><i class="fa-solid fa-phone"></i></div>
-                    <h3>Contact Mo. Javed</h3>
-                    <p><a href="tel:09838070671">09838070671</a></p>
-                </div>
-            </div>
-            
-            <div class="contact-map" data-aos="fade-up" style="margin-top: 50px; border-radius: 12px; overflow: hidden; height: 450px;">
-                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3601.8504738778433!2d81.8470659793457!3d25.4766679!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x399aca8c1da5d071%3A0x87da952a2e4d5b9!2sBodyline!5e0!3m2!1sen!2sin!4v1790165231558!5m2!1sen!2sin" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-            </div>
-        </div>
-    </section>
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
-        <div class="container footer-content">
-            <p>&copy; 2024 Bodyline Gym. All rights reserved.</p>
-            <div class="social-links">
-                <a href="#"><i class="fa-brands fa-instagram"></i></a>
-                <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+    <footer class="footer">
+        <div class="container footer-inner">
+            <p>&copy; 2026 Bodyline Gym · Stanley Road, Civil Lines, Prayagraj</p>
+            <div class="footer-links">
+                <a href="https://maps.app.goo.gl/Tu9M4Az1aCvA33Bc8" target="_blank" rel="noopener noreferrer">Google Maps</a>
+                <a href="tel:09838070671">09838070671</a>
+                <a href="#home">Back to Top</a>
             </div>
         </div>
     </footer>
 
-    <!-- Scripts -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <!-- Floating Translucent Quick-Action Dock -->
+    <div class="floating-dock" id="floating-dock" role="region" aria-label="Quick actions">
+        <a href="tel:09838070671" class="dock-btn" aria-label="Call Mo. Javed">
+            <i class="fa-solid fa-phone" aria-hidden="true"></i>
+            <span>Call</span>
+        </a>
+        <a href="https://wa.me/919838070671?text=Hi%20Mo.%20Javed%2C%20I%27d%20like%20to%20know%20more%20about%20Bodyline%20Gym." target="_blank" rel="noopener noreferrer" class="dock-btn" aria-label="Message on WhatsApp">
+            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+            <span>WhatsApp</span>
+        </a>
+        <a href="https://maps.app.goo.gl/Tu9M4Az1aCvA33Bc8" target="_blank" rel="noopener noreferrer" class="dock-btn" aria-label="Open Google Maps directions">
+            <i class="fa-solid fa-diamond-turn-right" aria-hidden="true"></i>
+            <span>Directions</span>
+        </a>
+        <button type="button" class="dock-btn dock-more-btn" id="open-sheet-btn" aria-label="Open quick action sheet" aria-haspopup="dialog">
+            <i class="fa-solid fa-ellipsis" aria-hidden="true"></i>
+        </button>
+    </div>
+
+    <!-- Spring-Animated Draggable Bottom Sheet -->
+    <div class="sheet-scrim" id="sheet-scrim" aria-hidden="true"></div>
+    <div class="bottom-sheet" id="action-sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title" aria-hidden="true">
+        <div class="sheet-handle-area" id="sheet-handle-area">
+            <div class="sheet-handle" aria-hidden="true"></div>
+        </div>
+        <div class="sheet-body">
+            <div class="sheet-header">
+                <div>
+                    <h3 id="sheet-title">Bodyline Gym</h3>
+                    <p class="sheet-subtitle" id="sheet-hours-status">Stanley Road, Civil Lines, Prayagraj</p>
+                </div>
+                <button type="button" class="icon-btn sheet-close" id="sheet-close-btn" aria-label="Close quick actions">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+            <div class="sheet-actions-list">
+                <a href="tel:09838070671" class="sheet-action-row">
+                    <span class="sheet-action-icon green"><i class="fa-solid fa-phone" aria-hidden="true"></i></span>
+                    <span class="sheet-action-text">
+                        <strong>Call Mo. Javed</strong>
+                        <small>09838070671</small>
+                    </span>
+                    <i class="fa-solid fa-chevron-right sheet-chevron" aria-hidden="true"></i>
+                </a>
+                <a href="https://wa.me/919838070671?text=Hi%20Mo.%20Javed%2C%20I%27d%20like%20to%20visit%20Bodyline%20Gym." target="_blank" rel="noopener noreferrer" class="sheet-action-row">
+                    <span class="sheet-action-icon emerald"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i></span>
+                    <span class="sheet-action-text">
+                        <strong>Message on WhatsApp</strong>
+                        <small>+91 98380 70671 · Quick inquiry</small>
+                    </span>
+                    <i class="fa-solid fa-chevron-right sheet-chevron" aria-hidden="true"></i>
+                </a>
+                <a href="https://maps.app.goo.gl/Tu9M4Az1aCvA33Bc8" target="_blank" rel="noopener noreferrer" class="sheet-action-row">
+                    <span class="sheet-action-icon blue"><i class="fa-solid fa-location-arrow" aria-hidden="true"></i></span>
+                    <span class="sheet-action-text">
+                        <strong>Directions &amp; Reviews</strong>
+                        <small>Open Bodyline Gym on Google Maps</small>
+                    </span>
+                    <i class="fa-solid fa-chevron-right sheet-chevron" aria-hidden="true"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gesture-Driven Gallery Lightbox -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Facility photo viewer" aria-hidden="true">
+        <div class="lightbox-scrim" id="lightbox-scrim"></div>
+        <div class="lightbox-toolbar">
+            <span class="lightbox-counter" id="lightbox-counter">1 / 4</span>
+            <div class="lightbox-controls">
+                <button type="button" class="icon-btn lightbox-btn" id="lightbox-zoom-btn" aria-label="Toggle zoom">
+                    <i class="fa-solid fa-magnifying-glass-plus" aria-hidden="true"></i>
+                </button>
+                <button type="button" class="icon-btn lightbox-btn" id="lightbox-close-btn" aria-label="Close photo viewer">
+                    <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                </button>
+            </div>
+        </div>
+
+        <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous photo">
+            <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+        <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next photo">
+            <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+
+        <div class="lightbox-stage" id="lightbox-stage">
+            <div class="lightbox-track" id="lightbox-track">
+                <div class="lightbox-slide"><img src="images/gallery-1.jpg" alt="Bodyline Gym facility photo 1" draggable="false"></div>
+                <div class="lightbox-slide"><img src="images/gallery-2.png" alt="Bodyline Gym facility photo 2" draggable="false"></div>
+                <div class="lightbox-slide"><img src="images/gallery-3.png" alt="Bodyline Gym facility photo 3" draggable="false"></div>
+                <div class="lightbox-slide"><img src="images/gallery-4.jpg" alt="Bodyline Gym facility photo 4" draggable="false"></div>
+            </div>
+        </div>
+
+        <div class="lightbox-dots" id="lightbox-dots" role="tablist" aria-label="Choose photo">
+            <button type="button" class="lightbox-dot active" data-index="0" aria-label="Photo 1"></button>
+            <button type="button" class="lightbox-dot" data-index="1" aria-label="Photo 2"></button>
+            <button type="button" class="lightbox-dot" data-index="2" aria-label="Photo 3"></button>
+            <button type="button" class="lightbox-dot" data-index="3" aria-label="Photo 4"></button>
+        </div>
+    </div>
+
     <script src="script.js"></script>
 </body>
 </html>
