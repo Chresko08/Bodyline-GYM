@@ -188,20 +188,20 @@
 
         if (inMorning) {
             isOpen = true;
-            label = 'Open Now · Morning Session until 10:00 AM';
+            label = 'Open Now · Morning until 10:00 AM';
         } else if (inEvening) {
             isOpen = true;
-            label = 'Open Now · Evening Session until 9:00 PM';
+            label = 'Open Now · Evening until 9:00 PM';
         } else if (isSunday) {
-            label = 'Closed Today · Opens Monday at 5:00 AM';
+            label = 'Closed Today · Opens Mon 5:00 AM';
         } else if (mins < 300) {
             label = 'Closed · Opens Today at 5:00 AM';
         } else if (mins < 1020) {
-            label = 'Between Sessions · Opens Today at 5:00 PM';
+            label = 'Between Sessions · Opens 5:00 PM';
         } else {
             label = dayStr === 'Sat'
-                ? 'Closed · Opens Monday at 5:00 AM'
-                : 'Closed · Opens Tomorrow at 5:00 AM';
+                ? 'Closed · Opens Mon at 5:00 AM'
+                : 'Closed · Opens Tomorrow 5:00 AM';
         }
 
         if (statusPill) statusPill.classList.toggle('is-closed', !isOpen);
@@ -218,7 +218,16 @@
     const navbar = document.getElementById('navbar');
     const mobileMenuBtn = document.getElementById('mobile-menu');
     const navMenu = document.getElementById('nav-menu');
+    const navBackdrop = document.getElementById('nav-backdrop');
     const floatingDock = document.getElementById('floating-dock');
+
+    function closeMobileMenu() {
+        if (!navMenu || !mobileMenuBtn) return;
+        navMenu.classList.remove('is-open');
+        mobileMenuBtn.classList.remove('is-open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        if (navBackdrop) navBackdrop.classList.remove('is-open');
+    }
 
     function handleScroll() {
         const y = window.scrollY;
@@ -234,16 +243,21 @@
             const isOpen = navMenu.classList.toggle('is-open');
             mobileMenuBtn.classList.toggle('is-open', isOpen);
             mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+            if (navBackdrop) navBackdrop.classList.toggle('is-open', isOpen);
         });
 
         navMenu.querySelectorAll('a').forEach((link) => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('is-open');
-                mobileMenuBtn.classList.remove('is-open');
-                mobileMenuBtn.setAttribute('aria-expanded', 'false');
-            });
+            link.addEventListener('click', closeMobileMenu);
         });
     }
+
+    if (navBackdrop) {
+        navBackdrop.addEventListener('click', closeMobileMenu);
+    }
+
+    window.addEventListener('resize', () => {
+        if (window.innerWidth > 768) closeMobileMenu();
+    });
 
     // IntersectionObserver Scroll Reveal
     const revealEls = document.querySelectorAll('.reveal');
@@ -325,6 +339,11 @@
 
         requestAnimationFrame(() => measureAndMove(activeBtn, true));
 
+        if ('ResizeObserver' in window) {
+            const ro = new ResizeObserver(() => measureAndMove(activeBtn, true));
+            ro.observe(controlEl);
+        }
+
         const instance = { sync: () => measureAndMove(activeBtn, true) };
         segmentedInstances.push(instance);
         return instance;
@@ -394,6 +413,19 @@
         slider.style.setProperty('--fill', `${pct}%`);
     }
 
+    function bmiToPercent(bmi) {
+        const stops = [15, 18.5, 25, 30, 40];
+        if (bmi <= stops[0]) return 0;
+        if (bmi >= stops[stops.length - 1]) return 100;
+        for (let i = 0; i < stops.length - 1; i++) {
+            if (bmi >= stops[i] && bmi <= stops[i + 1]) {
+                const segProgress = (bmi - stops[i]) / (stops[i + 1] - stops[i]);
+                return (i * 25) + segProgress * 25;
+            }
+        }
+        return 50;
+    }
+
     function updateCalculator(immediate = false) {
         const hMeters = calcState.height / 100;
         const bmi = calcState.weight / (hMeters * hMeters);
@@ -410,11 +442,11 @@
 
         if (calcState.goal === 'cut') {
             goalCals = Math.max(1200, tdee - 450);
-            goalLabel = 'Fat Loss Target';
+            goalLabel = 'Fat Loss';
             proteinFactor = 2.0;
         } else if (calcState.goal === 'bulk') {
             goalCals = tdee + 300;
-            goalLabel = 'Lean Bulk Target';
+            goalLabel = 'Lean Bulk';
             proteinFactor = 2.0;
         } else {
             goalLabel = 'Daily Target';
@@ -444,8 +476,8 @@
             }
         }
 
-        // Map BMI [15..40] to [0..100]%
-        const clampedPct = Math.max(0, Math.min(100, ((bmi - 15) / 25) * 100));
+        // Piecewise map BMI [15, 18.5, 25, 30, 40] -> [0, 25, 50, 75, 100]%
+        const clampedPct = Math.max(0, Math.min(100, bmiToPercent(bmi)));
         if (immediate) {
             bmiMarkerSpring.setImmediate(clampedPct);
         } else {
@@ -506,6 +538,7 @@
                 actionSheet.classList.remove('is-open');
                 actionSheet.setAttribute('aria-hidden', 'true');
                 if (sheetScrim) sheetScrim.classList.remove('is-open');
+                if (floatingDock && !lbOpen) floatingDock.classList.remove('is-hidden-overlay');
             }
         }
     });
@@ -520,6 +553,7 @@
         actionSheet.classList.add('is-open');
         actionSheet.setAttribute('aria-hidden', 'false');
         if (sheetScrim) sheetScrim.classList.add('is-open');
+        if (floatingDock) floatingDock.classList.add('is-hidden-overlay');
         sheetSpring.setTarget(0, { dampingRatio: 0.84, response: 0.34 });
     }
 
@@ -596,6 +630,7 @@
     const lightboxNext = document.getElementById('lightbox-next');
     const lightboxDots = Array.from(document.querySelectorAll('.lightbox-dot'));
     const galleryCards = Array.from(document.querySelectorAll('.gallery-card'));
+    const slideContainers = lightboxTrack ? Array.from(lightboxTrack.querySelectorAll('.lightbox-slide')) : [];
     const slides = lightboxTrack ? Array.from(lightboxTrack.querySelectorAll('.lightbox-slide img')) : [];
 
     const totalSlides = slides.length;
@@ -637,6 +672,7 @@
                 lightbox.classList.remove('is-open');
                 lightbox.setAttribute('aria-hidden', 'true');
                 document.body.style.overflow = '';
+                if (floatingDock && !sheetOpen) floatingDock.classList.remove('is-hidden-overlay');
             }
         }
     });
@@ -645,7 +681,14 @@
         if (!lightboxTrack) return;
         const y = lbYSpring.value;
         const dismissScale = Math.max(0.82, 1 - Math.abs(y) / 1400);
-        lightboxTrack.style.transform = `translate3d(${lbXSpring.value}px, ${y}px, 0) scale(${dismissScale})`;
+        lightboxTrack.style.transform = `translate3d(${lbXSpring.value}px, 0, 0)`;
+        slideContainers.forEach((slideEl, i) => {
+            if (i === currentSlide) {
+                slideEl.style.transform = `translate3d(0, ${y}px, 0) scale(${dismissScale})`;
+            } else {
+                slideEl.style.transform = '';
+            }
+        });
         if (lbOpen && lightboxScrim) {
             const dragOpacity = Math.max(0.25, 1 - Math.abs(y) / 480);
             lightboxScrim.style.opacity = String(dragOpacity);
@@ -694,6 +737,7 @@
         document.body.style.overflow = 'hidden';
         lightbox.classList.add('is-open');
         lightbox.setAttribute('aria-hidden', 'false');
+        if (floatingDock) floatingDock.classList.add('is-hidden-overlay');
         lbYSpring.setImmediate(28);
         goToSlide(index, 0, true);
         lbYSpring.setTarget(0, { dampingRatio: 1.0, response: 0.3 });
@@ -838,6 +882,8 @@
             else if (e.key === 'ArrowLeft') goToSlide(currentSlide - 1);
         } else if (sheetOpen && e.key === 'Escape') {
             closeSheet(0);
+        } else if (navMenu && navMenu.classList.contains('is-open') && e.key === 'Escape') {
+            closeMobileMenu();
         }
     });
 })();
